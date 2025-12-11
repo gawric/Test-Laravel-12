@@ -1,48 +1,79 @@
 
-# Test Task: Laravel, Spatie Media-Library & Eloquent
+# Тестовое задание: Laravel, Spatie Media-Library & Eloquent
 
-## Description
-This test task demonstrates a well-structured Laravel application that utilizes the Spatie Media-Library package and Eloquent ORM. The project showcases best practices in software architecture, including repository pattern, interfaces, facades, custom exceptions, and the listener pattern for notifications.
+## Тесты
+```
+ PASS  Tests\Feature\TaskApiTest
+ ✓ it can auth user and create task            
+ ✓ it can retrieve a single task                
+ ✓ it can update a task                         
+ ✓ it returns 404 when updating nonexistent task
+ ✓ it can delete a task                        
+ ✓ it returns 404 when deleting nonexistent task
+ ✓ it validates task id on delete               
 
-## Architecture
+  PASS  Tests\Feature\TaskFiltersApiTest
+ ✓ it can retrieve tasks list                 
+ ✓ it can filter tasks by status                
+ ✓ it can filter tasks by user id              
+ ✓ it can filter tasks by completion date       
+ ✓ it can filter tasks by multiple parameters  
+ ✓ it validates filter parameters              
+ ✓ it requires authentication to retrieve tasks
+
+  PASS  Tests\Feature\TaskMediaApiTest
+ ✓ it can create task with image attachment     
+ ✓ it can download task attachment fake         
+
+  PASS  Tests\Feature\TokenAuthenticationTest
+ ✓ it can obtain api token and access protected route
+ ✓ it denies access with invalid token          
+
+ Tests:    18 passed (143 assertions)
+```
+
+## Описание
+Это тестовое задание демонстрирует хорошо структурированное Laravel приложение, которое использует Spatie Media-Library пакет и Eloquent ORM. Проект демонстрирует лучшие практики в архитектуре программного обеспечения, включая Repository pattern, interfaces, facades, custom exceptions и listener pattern для уведомлений.
+
+## Архитектура
 
 ### Repository Pattern
-- Implemented a BaseRepository as the foundation for all other repositories
-- Provides a basic set of functions for data access
-- Ensures consistent data access patterns throughout the application
+- Реализован BaseRepository как основа для всех остальных репозиториев
+- Предоставляет базовый набор функций для доступа к данным
+- Обеспечивает единые шаблоны доступа к данным во всем приложении
 
 ### Interfaces
-- Used interfaces to separate API concerns
-- Facilitates easy mocking for testing purposes
-- Improves code maintainability and flexibility
+- Использованы интерфейсы для разделения API
+- Упрощает создание моков для тестирования
+- Повышает гибкость и поддерживаемость кода
 
 ### Facades
-- Created custom facades for quick access to JSON object formation
-- Streamlines the process of generating JSON responses
-- Provides a clean and expressive API for response handling
+- Созданы кастомные фасады для быстрого доступа к формированию JSON объектов
+- Упрощает процесс генерации JSON ответов
+- Предоставляет чистый и выразительный API для обработки ответов
 
 ### Custom Exceptions
-- Implemented custom exceptions for critical error handling
-- Centralized error management for better control
-- Improved debugging capabilities
+- Реализованы кастомные исключения для критической обработки ошибок
+- Централизованное управление ошибками для лучшего контроля
+- Улучшенные возможности отладки
 
 ### Enumerations
-- Centralized error codes and messages in dedicated enums
-- Consistent error handling across the application
-- Easy maintenance and updates of error messages
+- Централизованные коды ошибок и сообщения в dedicated enums
+- Последовательная обработка ошибок в приложении
+- Простое обслуживание и обновление сообщений об ошибках
 
 ### Listener Pattern
-- Implemented the listener pattern for notifications
-- Decouples different parts of the application
-- Reduces dependency between different mechanisms
-- Enables better separation of concerns
+- Реализован listener pattern для уведомлений
+- Разделение различных частей приложения
+- Снижение зависимости между разными механизмами
+- Обеспечивает лучшую разделение ответственности
 
 ### Testing
-- Comprehensive feature tests included
-- Ensures code integrity after refactoring and changes
-- Facilitates rapid validation of modifications
+- Включены comprehensive feature tests
+- Обеспечивает целостность кода после рефакторинга и изменений
+- Позволяет быструю валидацию модификаций
 
-## Technologies Used
+## Используемые технологии
 - Laravel
 - Spatie Media-Library
 - Eloquent ORM
