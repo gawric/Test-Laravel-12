@@ -1,13 +1,21 @@
 <?php
 
+use App\Http\Controllers\Api\TaskController;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\Api\BookingController;
-use App\Http\Controllers\Api\GuideController;
-use App\Http\Middleware\BookingVerification;
-// API Routes for Guides
-Route::get('/guides', [GuideController::class, 'index']);
+use App\Http\Controllers\Api\TokenController;
 
-Route::middleware([BookingVerification::class])->group(function ()
-{
-    Route::post('/bookings', [BookingController::class, 'store']);
+
+Route::post('/tokens/create', [TokenController::class, 'create']);
+
+Route::middleware('token.auth')->group(function () {
+    Route::get('/user', function () {
+        return auth()->user();
+    });
+    Route::get('/tasks', [TaskController::class, 'index']);
+    Route::get('/tasks/{id}', [TaskController::class, 'show']);
+    Route::post('/tasks', [TaskController::class, 'create']);
+    Route::put('/tasks/{id}', [TaskController::class, 'update']);
+    Route::delete('/tasks/{id}', [TaskController::class, 'destroy']);
 });
+
+

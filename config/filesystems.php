@@ -46,6 +46,19 @@ return [
             'throw' => false,
             'report' => false,
         ],
+        'media' => [
+            'driver' => 'local',
+            'root' => storage_path('app/public/media'),
+            'url' => env('APP_URL').'/storage/media',
+            'visibility' => 'public',
+        ],
+
+        'testing_media' => [
+            'driver' => 'local',
+            'root' => storage_path('framework/testing/media'),
+            'url' => env('APP_URL').'/storage/media',
+            'visibility' => 'public',
+        ],
 
         's3' => [
             'driver' => 's3',
@@ -59,6 +72,7 @@ return [
             'throw' => false,
             'report' => false,
         ],
+
 
     ],
 
