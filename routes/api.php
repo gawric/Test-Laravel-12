@@ -1,13 +1,11 @@
 <?php
 
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
-use App\Http\Controllers\Api\BookingController;
-use App\Http\Controllers\Api\GuideController;
-use App\Http\Middleware\BookingVerification;
-// API Routes for Guides
-Route::get('/guides', [GuideController::class, 'index']);
+use App\Http\Controllers\TaskController;
 
-Route::middleware([BookingVerification::class])->group(function ()
-{
-    Route::post('/bookings', [BookingController::class, 'store']);
-});
+Route::get('/user', function (Request $request) {
+    return $request->user();
+})->middleware('auth:sanctum');
+
+Route::apiResource('tasks', TaskController::class);

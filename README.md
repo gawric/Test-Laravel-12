@@ -1,27 +1,47 @@
+<p align="center"><a href="https://laravel.com" target="_blank"><img src="https://raw.githubusercontent.com/laravel/art/master/logo-lockup/5%20SVG/2%20CMYK/1%20Full%20Color/laravel-logolockup-cmyk-red.svg" width="400" alt="Laravel Logo"></a></p>
 
-## Тестовое задание BookingCore
+# Тестовое задание: API для управления задачами (Tasks)
 
-Запуск:  
-После миграции предлагаю запустить      
-Seeders так как тестов я не писал что-бы можно было проверить работу  
-Папка database\seeders  
-Файлы1 GuideSeeder.php  
-Файлы2 HuntingSeeder.php  
-  
-Проверка:  
-Точки входа  
-Можно открыть и даже через Curl но я пробовал через PostMan  
-Точкка входа>  
-http://127.0.0.1:8000/api/guides  
+Данный репозиторий является решением тестового задания на базе фреймворка Laravel 11. 
 
-Пробовал только через PostMan с такими данными:     
-header > Content-Type application/json  
-		Accept application/json  
-body >   
-{"tour_name": "Test Hunt","hunter_name": "John Doe","guide_id": 1,"date": "2025-11-10 10:30","participants_count": 3}  
-  
-Точкка входа>  
-http://127.0.0.1:8000/api/bookings  
+## Реализованный функционал
 
+В рамках проекта реализован полноценный REST API для управления сущностью `Task` со следующим архитектурным подходом:
 
+1. **Модель и Миграции (`Task`)**
+   - Создана таблица `tasks` с полями `id`, `title`, `description`, `status`, `created_at`, `updated_at`.
+   - В модели прописан `$fillable` для массового заполнения, а также подключен трейт `HasFactory`.
 
+2. **Архитектура Controller -> Service -> Model (Repository Pattern)**
+   - Вся логика работы с базой данных вынесена из контроллеров.
+   - Создан абстрактный `BaseService` реализующий общие CRUD-операции.
+   - Создан `TaskService`, наследующий базовые методы для работы конкретно с `Task`.
+
+3. **Валидация (Form Requests)**
+   - Вынесена в отдельные классы `StoreTaskRequest` и `UpdateTaskRequest`.
+   - Входящие данные строго санируются и валидируются до попадания в контроллер.
+
+4. **Централизация ответов API**
+   - Реализован трейт `ApiResponse`, унифицирующий JSON-ответы.
+   - Использованы константы статусов из `Symfony\Component\HttpFoundation\Response`.
+
+5. **Локализация (Russian Language)**
+   - Все сообщения об успехе или ошибках валидации переведены на русский язык с использованием встроенной системы локализации Laravel `lang/ru`.
+   
+6. **Тестирование и Фабрики**
+   - Создана фабрика `TaskFactory` для генерации реалистичных фейковых данных (заголовок, случайное описание, случайный статус).
+   - Написаны **Feature-тесты** (`TaskControllerTest`), которые полностью покрывают все 5 эндпоинтов API (Index, Store, Show, Update, Destroy) и проверяют валидацию.
+   - Тесты выполняются с использованием транзакций БД (`RefreshDatabase`), что гарантирует чистоту базы данных до и после выполнения тестов.
+
+## API Эндпоинты
+
+Все маршруты находятся под префиксом `/api` (например: `http://127.0.0.1:8000/api/tasks`)
+
+- `GET /tasks` - Получение списка всех задач.
+- `GET /tasks/{id}` - Получение конкретной задачи.
+- `POST /tasks` - Создание новой задачи (требуется `title`).
+- `PUT /tasks/{id}` - Обновление существующей задачи.
+- `DELETE /tasks/{id}` - Удаление задачи.
+
+---
+*Основано на стандартной сборке Laravel. Подробности о фреймворке: [Документация Laravel](https://laravel.com/docs)*.
